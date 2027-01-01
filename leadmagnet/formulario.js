@@ -46,7 +46,9 @@
     data.set("fields[herramientas]", quiere ? "si" : "no");
     data.set("ml-submit", "1"); data.set("anticsrf", "true");
     /* Se guarda a todo el mundo; en MailerLite solo entra en la bienvenida y el curso quien tiene herramientas = si. */
-    var send = C.action ? fetch(C.action, { method: "POST", mode: "no-cors", body: data }).catch(function () {}) : Promise.resolve();
+    /* Quien no quiere correos va a «Regalos sin correos», que no pasa por ninguna automatización. */
+    var destino = C.action && !quiere ? C.action.replace("204218799960884842", "208482280841151774") : C.action;
+    var send = C.action ? fetch(destino, { method: "POST", mode: "no-cors", body: data }).catch(function () {}) : Promise.resolve();
     if (!C.action) console.warn("Borrador: el formulario no está conectado, este contacto no se ha guardado.");
     send.then(function () {
       var h = document.getElementById("hello");
